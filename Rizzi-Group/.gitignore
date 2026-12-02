@@ -26,7 +26,6 @@ dist-ssr
 .npm
 .cache
 .env
-config.php
 .vercel
 .env*.local
 
@@ -37,3 +36,5 @@ config.php
 
 # Vercel
 .vercel
+.env*
+!.env.example

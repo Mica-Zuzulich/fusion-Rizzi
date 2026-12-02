@@ -1,46 +1,49 @@
-import styles from './Testimonios.module.css'
-import { useState } from 'react'
-import Icono_FlechaIzq from '../Imagenes/Íconos/Icono_Flecha-04.png' 
-import Icono_FlechaDer from '../Imagenes/Íconos/Icono_Flecha-05.png'
-import Icono_Estrellas from '../Imagenes/Íconos/Icono_Estrellas.png'  
+import styles from './Testimonios.module.scss';
+import { testimonios } from '../../data/testimonios';
+import { useLang } from '../../i18n/LanguageContext';
+
+const initials = (name) =>
+  name
+    .split(' ')
+    .map((parte) => parte[0])
+    .slice(0, 2)
+    .join('');
 
 export default function Testimonios() {
-  const [index, setIndex] = useState(0)
-
-  const testimonios = [
-    {
-      texto: "Lorem ipsum dolor sit amet, consectetuer adipiscing elit... Lorem ipsum dolor sit amet consectetur adipisicing elit. Cupiditate autem nostrum voluptatum officiis eos placeat, assumenda error voluptate iure. Quis qui, at explicabo hic a praesentium sint blanditiis! Consequatur, laborum.",
-      autor: "Darlin Bought - Miami, FL"
-    },
-    {
-      texto: "Excelente experiencia con el equipo de Rizzi Group... Lorem ipsum dolor sit amet consectetur adipisicing elit. Cupiditate autem nostrum voluptatum officiis eos placeat, assumenda error voluptate iure. Quis qui, at explicabo hic a praesentium sint blanditiis! Consequatur, laborum.",
-      autor: "María Pérez - Buenos Aires, AR"
-    }
-  ]
-
-  const siguiente = () => {
-    setIndex((prev) => (prev + 1) % testimonios.length)
-  }
-
-  const anterior = () => {
-    setIndex((prev) => (prev - 1 + testimonios.length) % testimonios.length)
-  }
+  const { lang, t } = useLang();
 
   return (
-    <section className={styles.testimoniosSection}>
-      <h2>Testimonios</h2>
+    <section className={styles.seccion} aria-labelledby="testimonios-titulo">
+      <div className={styles.cabecera}>
+        <span className={styles.eyebrow}>{t.testimonials.eyebrow}</span>
+        <h2 id="testimonios-titulo">{t.testimonials.title}</h2>
+      </div>
 
-      <div className={styles.testimonioCard}>
-        <button onClick={anterior} className={styles.flecha}><img src={Icono_FlechaIzq} alt="" /></button>
-
-        <div className={styles.testimonioContenido}>
-          <img className={styles.Icono_Estrellas} src={Icono_Estrellas} alt="" />
-          <p>{testimonios[index].texto}</p>
-          <h4>{testimonios[index].autor}</h4>
-        </div>
-
-        <button onClick={siguiente} className={styles.flecha}><img src={Icono_FlechaDer} alt="" /></button>
+      <div className={styles.grid}>
+        {testimonios.map(({ id, name, ...textos }) => {
+          const { text, location } = textos[lang];
+          return (
+            <figure key={id} className={styles.card}>
+              <span className={styles.comillas} aria-hidden="true">
+                “
+              </span>
+              <div className={styles.estrellas} role="img" aria-label={t.testimonials.stars}>
+                ★★★★★
+              </div>
+              <blockquote>{text}</blockquote>
+              <figcaption>
+                <span className={styles.avatar} aria-hidden="true">
+                  {initials(name)}
+                </span>
+                <span>
+                  <strong>{name}</strong>
+                  <small>{location}</small>
+                </span>
+              </figcaption>
+            </figure>
+          );
+        })}
       </div>
     </section>
-  )
+  );
 }

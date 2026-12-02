@@ -1,40 +1,34 @@
-import styles from './Servicios.module.css'
-import Icono1 from '../../components/Imagenes/Íconos/home_inversion_inmobiliaria.png'; 
-import Icono2 from '../../components/Imagenes/Íconos/home_alcance_internacional.png'; 
-import Icono3 from '../../components/Imagenes/Íconos/home_asesoramiento_legal.png'; 
-import Icono4 from '../../components/Imagenes/Íconos/home_prestamos.png';
+import styles from './Servicios.module.scss';
+import { servicios, serviciosTitle } from '../../data/servicios';
+import { contact } from '../../data/site';
+import { useLang } from '../../i18n/LanguageContext';
 
 export default function Servicios() {
+  const { lang } = useLang();
+
   return (
     <section className={styles.servicios}>
-      <h2>Nuestros Servicios</h2>
+      <h2>{serviciosTitle[lang]}</h2>
       <div className={styles.grid}>
-        <div className={styles.card}>
-          <img src={Icono1} alt="Propiedades" className={styles.cardImg} />
-          <h3>Propiedades</h3>
-          <p>Lorem ipsum dolor sit amet, consectetuer adipiscing elit, sed diam nonummy nibh euismod tincidunt ut laoreet.</p>
-                    <button></button>
-        </div>
-        <div className={styles.card}>
-          <img src={Icono2} alt="Inversiones Internacionales" className={styles.cardImg} />
-          <h3>Inversiones Internacionales</h3>
-          <p>Lorem ipsum dolor sit amet, consectetuer adipiscing elit, sed diam nonummy nibh euismod tincidunt ut laoreet.</p>
-                    <button></button>
-        </div>
-        <div className={styles.card}>
-          <img src={Icono3} alt="Propiedades en Miami" className={styles.cardImg} />
-          <h3>Asesoramiento Legal</h3>
-          <p>Lorem ipsum dolor sit amet, consectetuer adipiscing elit, sed diam nonummy nibh euismod tincidunt ut laoreet.</p>
-                    <button></button>
-        </div>
-        <div className={styles.card}>
-          <img src={Icono4} alt="Inversión Inmobiliaria" className={styles.cardImg} />
-          <h3>Prestamos inmobiliarios</h3>
-          <p>Lorem ipsum dolor sit amet, consectetuer adipiscing elit, sed diam nonummy nibh euismod tincidunt ut laoreet.</p>
-                    <button className={styles.botonPrestamo}>Consulte con nuestro experto de confianza</button>
-
-        </div>
+        {servicios.map(({ id, icon, ...textos }) => {
+          const { title, text, cta } = textos[lang];
+          return (
+            <article key={id} className={styles.card}>
+              <img src={icon} alt="" aria-hidden="true" className={styles.cardImg} />
+              <h3>{title}</h3>
+              <p>{text}</p>
+              {cta && (
+                <a
+                  href={`mailto:${contact.email}?subject=${encodeURIComponent(title)}`}
+                  className="btn btn--primary"
+                >
+                  {cta}
+                </a>
+              )}
+            </article>
+          );
+        })}
       </div>
     </section>
-  )
+  );
 }

@@ -1,11 +1,8 @@
-@import url('https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap');
-
 * {
-  font-family: "Montserrat", sans-serif;
 }
 
 .intro {
-  background-color: #f7f7f7;
+  background-color: var(--color-surface);
   padding: 0;
   display: flex;
   justify-content: center;
@@ -23,7 +20,7 @@
 
 .imagen {
   flex: 1;
-  background-color: #ececec;
+  background-color: var(--color-border-light);
   border-radius: 25px;
   display: grid;
   place-content: center;
@@ -40,19 +37,19 @@
 .texto {
   height: 90%;
   flex: 1;
-  color: #00123a;
+  color: var(--color-navy);
 }
 
 .texto h2 {
-  font-size: 3.5rem;
+  font-size: clamp(2rem, 4.5vw, 3.5rem);
   font-weight: 700;
-  color: #00123a;
+  color: var(--color-navy);
   margin: 0;
   margin-bottom: 3rem;
 }
 
 .texto span {
-  color: #c2865a;
+  color: var(--color-accent);
 }
 
 .texto p {
@@ -63,20 +60,24 @@
   margin-bottom: 3rem;
 }
 
-.boton {
-  margin-top: 25px;
-  background-color: #00123a;
-  color: #fff;
-  font-size: 1.3rem;
-  font-weight: 500;
-  padding: 20px 30px;
-  border: none;
-  border-radius: 30px;
-  font-weight: 600;
-  cursor: pointer;
-  transition: background 0.3s;
-}
+@media (max-width: 900px) {
+  .contenedor {
+    flex-direction: column;
+    gap: 2rem;
+    padding: 3rem 0;
+  }
 
-.boton:hover {
-  background-color: #c2865a;
-}/*# sourceMappingURL=Intro.module.css.map */
+  .imagen {
+    width: 100%;
+    padding: 1rem;
+  }
+
+  .casaImg {
+    width: 100%;
+    margin: 0;
+  }
+
+  .texto h2 {
+    margin-bottom: 1.5rem;
+  }
+}

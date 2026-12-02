@@ -1,29 +1,20 @@
-@import url('https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap');
-
-* {
-  font-family: "Montserrat", sans-serif;
-  margin: 0;
-  box-sizing: border-box
-}
-
-
-
 .intro {
-    min-height: 70vh;
-    text-align: center;
-    background-color: #f5f5f5;
-    background: linear-gradient(rgba(27, 32, 44, 0.623), rgba(21, 27, 49, 0.603)),
-    url(../Imagenes/Img/Proyectos_Imagen_Hero.jpg);
-    background-position: 50% 40%;
-    background-repeat: no-repeat;
-    background-size: cover;
-    display: grid;
-    place-content: center;
-    color: #f5f5f5;
+  min-height: clamp(420px, 70vh, 640px);
+  text-align: center;
+  background-color: var(--color-surface);
+  background:
+    linear-gradient(var(--overlay-navy-soft), var(--overlay-navy-soft)),
+    url(../Imagenes/Img/Proyectos_Imagen_Hero.webp);
+  background-position: 50% 40%;
+  background-repeat: no-repeat;
+  background-size: cover;
+  display: grid;
+  place-content: center;
+  color: var(--color-surface);
 }
 
 .intro h1 {
-  font-size: 3.5rem;
+  font-size: clamp(2rem, 4.5vw, 3.5rem);
   margin-bottom: 3.5rem;
 }
 
@@ -34,29 +25,31 @@
   font-weight: 500;
 }
 
-
 .miami {
- background: linear-gradient(rgba(63, 104, 199, 0.671), rgba(21, 27, 49, 0)),
-     url('../Imagenes/Img/Proyectos_Imagen1.jpg'); /* Imagen de fondo comentada */
-     background-position: 50% 40%;
-    background-repeat: no-repeat;
-    background-size: cover;
+  background:
+    linear-gradient(var(--overlay-blue), var(--color-transparent)),
+    url('../Imagenes/Img/Proyectos_Imagen1.webp');
+  background-position: 50% 40%;
+  background-repeat: no-repeat;
+  background-size: cover;
 }
 
 .panama {
- background: linear-gradient(rgba(63, 104, 199, 0.671), rgba(21, 27, 49, 0)),
-    url('../Imagenes/Img/Proyectos_Imagen3.jpg'); /* Imagen de fondo comentada */
-    background-position: 50% 40%;
-    background-repeat: no-repeat;
-    background-size: cover;
+  background:
+    linear-gradient(var(--overlay-blue), var(--color-transparent)),
+    url('../Imagenes/Img/Proyectos_Imagen3.webp');
+  background-position: 50% 40%;
+  background-repeat: no-repeat;
+  background-size: cover;
 }
 
 .lisboa {
-  background: linear-gradient(rgba(63, 104, 199, 0.671), rgba(21, 27, 49, 0)),
-    url('../Imagenes/Img/Proyectos_Imagen2.jpg'); /* Imagen de fondo comentada */
-    background-position: 50% 40%;
-    background-repeat: no-repeat;
-    background-size: cover;
+  background:
+    linear-gradient(var(--overlay-blue), var(--color-transparent)),
+    url('../Imagenes/Img/Proyectos_Imagen2.webp');
+  background-position: 50% 40%;
+  background-repeat: no-repeat;
+  background-size: cover;
 }
 
 .banners {
@@ -67,41 +60,42 @@
 }
 
 .banner {
-    position: relative;
-  height: 65vh;
+  position: relative;
+  height: clamp(340px, 65vh, 560px);
   width: 92%;
   margin: 2rem auto;
   background-size: cover;
   background-position: center;
   border-radius: 40px;
   position: relative;
-  color: white;
+  color: var(--color-white);
   display: flex;
   align-items: center;
   justify-content: center;
   text-align: center;
 
-  &:hover .contentUno{
+  &:hover .contentUno,
+  &:focus-within .contentUno {
     opacity: 0;
   }
 
-  &:hover .content{
+  &:hover .content,
+  &:focus-within .content {
     opacity: 1;
     transform: translateY(0);
   }
 }
 
-.contentUno{
-    transition: opacity 0.5s ease;
-    position: absolute;
-    h2{
-          font-size: 4rem;
-
-    }
+.contentUno {
+  transition: opacity 0.5s ease;
+  position: absolute;
+  h2 {
+    font-size: clamp(2rem, 5vw, 4rem);
+  }
 }
 
 .content {
-  background: rgba(0, 0, 0, 0.4);
+  background: var(--overlay-black);
   display: grid;
   place-content: center;
   height: 100%;
@@ -110,69 +104,47 @@
   opacity: 0;
   transition: opacity 1s ease;
   padding: 20px 40px;
-   transform: translateY(-30px);
-   transition: all 0.5s ease;
+  transform: translateY(-30px);
+  transition: all 0.5s ease;
 
-  &:hover{
+  &:hover {
     cursor: pointer;
   }
 
-  h2{
-    font-size: 3rem;
-
+  h2 {
+    font-size: clamp(1.75rem, 4vw, 3rem);
   }
 
   p {
-  margin-top: 20px;
-  font-size: 1.25em;
-  font-weight: 500;
-  line-height: 1.5;
-  margin-bottom: 3rem;
+    margin-top: 20px;
+    font-size: 1.25em;
+    font-weight: 500;
+    line-height: 1.5;
+    margin-bottom: 3rem;
+  }
 }
-
-
-  button {
-    max-width: 20vw;
-  margin: auto;
-  background-color: #00123a;
-  color: #fff;
-  font-size: 1.3rem;
-  font-weight: 500;
-  padding: 20px 30px;
-  border: none;
-  border-radius: 30px;
-  font-weight: 600;
-  cursor: pointer;
-  transition: background 0.3s;
-}
-
-button:hover {
-  background-color: #c2865a;
-}/*# sourceMappingURL=Intro.module.css.map */
-}
-
 
 .creaTuFuturo {
-    height: 45vh;
-  background: linear-gradient(rgba(34, 42, 77, 0.575), rgba(19, 24, 44, 0.623)),
-    url('../Imagenes/Img/Proyectos_Imagen4.jpg'); /* Imagen de fondo comentada */
-    background-position: 50% 0%;
-    background-repeat: no-repeat;
-    background-size: cover;
-    display: grid;
-    place-content: center;
+  height: clamp(260px, 45vh, 400px);
+  background:
+    linear-gradient(var(--overlay-navy-soft), var(--overlay-navy-soft)),
+    url('../Imagenes/Img/Proyectos_Imagen4.webp');
+  background-position: 50% 0%;
+  background-repeat: no-repeat;
+  background-size: cover;
+  display: grid;
+  place-content: center;
 
-  h2{
-    color: #ddd;
-    font-size: 3.5rem;
-
+  h2 {
+    color: var(--color-border);
+    font-size: clamp(2rem, 4.5vw, 3.5rem);
   }
 }
 
 .membresia {
   text-align: center;
   padding: 40px 20px;
-  color: #555;
+  color: var(--color-text-muted);
   font-size: 1rem;
 }
 
@@ -180,6 +152,18 @@ button:hover {
   width: 150px;
   height: 80px;
   margin: 10px auto 0;
-  background-color: #ddd; /* solo para marcar el lugar del logo */
+  background-color: var(--color-border); /* solo para marcar el lugar del logo */
   border-radius: 8px;
+}
+
+// En pantallas táctiles no hay hover: se muestra el detalle siempre
+@media (hover: none) {
+  .banner .contentUno {
+    opacity: 0;
+  }
+
+  .banner .content {
+    opacity: 1;
+    transform: none;
+  }
 }

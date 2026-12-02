@@ -1,82 +1,116 @@
-@import url('https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap');
-
-* {
-  font-family: "Montserrat", sans-serif;
-  margin: 0;
-  box-sizing: border-box
+.seccion {
+  padding: 6rem 1.5rem;
+  background: var(--color-surface);
 }
 
-
-.testimoniosSection {
-  position: relative;
+.cabecera {
+  max-width: 700px;
+  margin: 0 auto 3.5rem;
   text-align: center;
-  padding: 80px 20px;
-  background-color: #f8f8f8;
-  background-color: #141e2e;
 
-  h2{
-    font-size: 3.5rem;
-    color: #f8f8f8;
+  h2 {
+    margin: 0.5rem 0 0;
+    font-size: clamp(2rem, 4.5vw, 3rem);
+    color: var(--color-navy);
+  }
+}
+
+.eyebrow {
+  display: inline-block;
+  padding: 0.3rem 0.9rem;
+  border-radius: var(--radius-pill);
+  background: var(--color-navy);
+  color: var(--color-white);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 1.75rem;
+  max-width: 960px;
+  margin: 0 auto;
+}
+
+.card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  margin: 0;
+  padding: 2.5rem 2rem 2rem;
+  background: var(--color-white);
+  border: 1px solid var(--color-border-light);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-card);
+  transition:
+    transform 0.4s var(--ease),
+    box-shadow 0.4s var(--ease);
+
+  &:hover {
+    transform: translateY(-6px);
+    box-shadow: var(--shadow-card-hover);
   }
 
+  blockquote {
+    flex: 1;
+    margin: 0;
+    font-size: 1.1rem;
+    line-height: 1.7;
+    color: var(--color-text);
+  }
 
-  .testimonioCard {
+  figcaption {
     display: flex;
     align-items: center;
-    justify-content: center;
-    gap: 30px;
-    max-width: 1000px;
-    margin: 40px auto;
-    position: relative;
-  }
+    gap: 0.9rem;
+    padding-top: 1.25rem;
+    border-top: 1px solid var(--color-border-light);
 
-  .testimonioContenido {
-    background: white;
-    padding: 40px;
-    border-radius: 16px;
-    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
-    width: 100%;
-    position: relative;
-    display: grid;
-    justify-items: center; /* centra horizontalmente */
-  align-items: start; 
+    strong,
+    small {
+      display: block;
+    }
 
-    .Icono_Estrellas{
-      margin: auto;
-      padding: 0;
-      position: absolute;
-      width: 300px;
-      top: -40px;
+    strong {
+      color: var(--color-navy);
+    }
+
+    small {
+      color: var(--color-text-muted);
     }
   }
+}
 
-  .testimonioContenido p {
-    font-size: 1.3rem;
-    font-weight: 500;
-    color: #333;
-    margin-bottom: 15px;
-    line-height: 2rem;
-  }
+.comillas {
+  position: absolute;
+  top: 0.4rem;
+  right: 1.5rem;
+  font-family: Georgia, serif;
+  font-size: 6rem;
+  line-height: 1;
+  color: var(--color-accent-light);
+  opacity: 0.35;
+}
 
-  .testimonioContenido h4 {
-    font-size: 1.4rem;
-    color: #181818;
-    font-weight: 700;
-  }
+.estrellas {
+  color: var(--color-accent);
+  font-size: 1.15rem;
+  letter-spacing: 0.15em;
+}
 
-  .flecha {
-    background: none;
-    border: none;
-    cursor: pointer;
-    transition: color 0.3s ease;
-
-    img{
-      width: 60px;
-    }
-  }
-
-  .flecha:hover {
-    color: #c59858; 
-  }
-
+.avatar {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: var(--color-navy);
+  color: var(--color-white);
+  font-weight: 700;
+  letter-spacing: 0.04em;
 }

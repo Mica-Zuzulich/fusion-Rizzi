@@ -1,34 +1,35 @@
-import styles from './Intro.module.css'
-import casaImg from '../Imagenes/Img/casaImg.png'
+import { Link } from 'react-router-dom';
+import styles from './Intro.module.scss';
+import { home, images } from '../../data/home';
+import { useLang } from '../../i18n/LanguageContext';
 
 export default function Intro() {
+  const { lang } = useLang();
+  const { intro } = home[lang];
+
   return (
     <section className={styles.intro}>
       <div className={styles.contenedor}>
         <div className={styles.imagen}>
-          <img 
-            src={casaImg} 
-            alt="Casa moderna" 
-            className={styles.casaImg} 
+          <img
+            src={images.casaImg}
+            alt={intro.imageAlt}
+            className={styles.casaImg}
+            loading="lazy"
+            decoding="async"
           />
         </div>
         <div className={styles.texto}>
           <h2 className={styles.titulo}>
-            La forma más <span className={styles.flexible}>flexible</span> de invertir.
+            {intro.titleStart} <span className={styles.flexible}>{intro.highlight}</span>{' '}
+            {intro.titleEnd}
           </h2>
-          <p>
-            Con sus más de 25 años de experiencia a una propuesta innovadora que 
-            revoluciona la forma de acceder a una propiedad en Estados Unidos. Con un 
-            esquema mucho más dinámico y flexible, pensado especialmente para las 
-            familias latinoamericanas, se abre la puerta a un estilo de vida global, con 
-            beneficios que van más allá de la compra tradicional de bienes raíces. 
-            Rizzi Group te invita ¡Vive la experiencia!
-          </p>
-          <a href="/contacto" className={styles.boton}>
-            Contáctanos
-          </a>
+          <p>{intro.text}</p>
+          <Link to="/contacto" className="btn btn--primary">
+            {intro.cta}
+          </Link>
         </div>
       </div>
     </section>
-  )
+  );
 }

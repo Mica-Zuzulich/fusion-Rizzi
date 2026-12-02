@@ -1,466 +1,338 @@
-@charset "UTF-8";
-@import url("https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap");
-* {
-  font-family: "Montserrat", sans-serif;
-  margin: 0;
-  box-sizing: border-box;
-}
-
-.bannerSobre {
-  width: 100%;
-  height: 70vh;
-  background: linear-gradient(rgba(27, 32, 44, 0.658), rgba(21, 27, 49, 0.685)), url(../../components/Imagenes/Img/About_Hero.jpg);
-  background-position: 50% 20%;
-  background-repeat: no-repeat;
-  background-size: cover;
+// ===== Banner =====
+.banner {
   display: grid;
-  place-content: center;
-  color: #f5f5f5;
+  place-items: center;
+  min-height: clamp(420px, 60vh, 560px);
+  padding: 8rem 1.5rem 4rem;
   text-align: center;
-}
-.bannerSobre h1 {
-  font-size: 3.5rem;
-  margin-bottom: 3.5rem;
-}
-.bannerSobre p {
-  width: 80%;
-  max-width: 1000px;
-  margin: 0 auto 2rem auto;
-  font-size: 1.3rem;
-  line-height: 2rem;
-  font-weight: 500;
-}
-
-.perfilAngela {
-  //background-color: chartreuse;
-  width: 90%;
-  margin: auto;
-  padding: 60px 20px;
-}
-
-.perfilAngela .container {
-  display: flex;
-  align-items: center;
-  gap: 2rem;
-  flex-wrap: wrap;
-  padding-top: 4rem;
-  width: 100%;
-  padding: 0 4rem;
-}
-
-.perfilAngela .imagen {
-    flex: 1 1 300px;
-    text-align: center;
-    //background-color: blueviolet;
-    //padding: 4rem;
-
-        img{
-            max-width: 80%;
-            height: auto;
-            border-radius: 12px;
-        }
-}
-
-/* Texto */
-.container .texto {
-    //background-color: #c2865a;
-  flex: 1 1 400px;
-  color: #00123a;
-  text-align: left;
-
-    h3{
-      font-size: 2rem;
-      color: #c59668;
-      font-weight: bold;
-      margin-bottom: 3rem;
-  }
-}
-
-.perfilAngela h2 {
- font-size: 3.5rem;
-  font-weight: 700;
-  color: #00123a;
-  margin: 0;
-  margin-bottom: 0.5rem;
-}
-
-.perfilAngela p {
-  margin-top: 20px;
-  font-size: 1.25em;
-  font-weight: 500;
-  line-height: 1.5;
-  margin-bottom: 3rem;
-}
-
-/* Botón */
-.perfilAngela .botonZoom {
-  margin-top: 25px;
-  background-color: #00123a;
-  color: #fff;
-  font-size: 1.3rem;
-  font-weight: 500;
-  padding: 20px 30px;
-  border: none;
-  border-radius: 30px;
-  font-weight: 600;
-  cursor: pointer;
-  transition: background 0.3s;
-}
-
-.perfilAngela .botonZoom:hover {
-  background-color: #c2865a;
-}
-
-.visionMisionUnica {
-  width: 100%;
-  height: auto;
-  min-height: 500px;
-   background: linear-gradient(rgba(66, 72, 92, 0.76), rgba(66, 71, 95, 0.678)),
-  url(../../components/Imagenes/Img/About_Imagen2.jpg);
-  background-position: 50% 80%;
-  background-repeat: no-repeat;
+  color: var(--color-white);
+  background:
+    linear-gradient(var(--overlay-navy), var(--overlay-navy)),
+    url(../../components/Imagenes/Img/About_Hero.webp);
   background-size: cover;
-  position: relative;
-  display: flex;
-  align-items: center;
-  justify-content: center;
+  background-position: 50% 40%;
 }
 
-.visionMisionUnica .overlay {
-  background-color: rgba(0, 0, 0, 0.3);
-  width: 100%;
-  height: 100%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  //padding: 0 50px;
-  box-sizing: border-box;
-}
+.bannerContenido {
+  max-width: 820px;
 
-.visionMisionUnica .textos {
-  display: flex;
-  justify-content: space-between;
-  width: 90%;
-  max-width: 1600px;
-  margin: auto;
-  gap: 40px;
-  color: #f5f5f5;
-}
-
-.visionMisionUnica .textoBloque {
-  //background-color: rgba(255, 255, 255, 0.85);
-  color: #000;
-  padding: 30px;
-  border-radius: 8px;
-  flex: 1;
-}
-
-.visionMisionUnica h2 {
-  font-size: 3.2rem;
-  margin-bottom: 30px;
-    color: #f5f5f5;
-}
-
-.visionMisionUnica p {
-  font-size: 1.2rem;
-  line-height: 1.6;
-    color: #f5f5f5;
-}
-
-/* Responsive para móviles */
-@media (max-width: 768px) {
-  .visionMisionUnica .textos {
-    flex-direction: column;
+  h1 {
+    margin: 1rem 0 1.5rem;
+    font-size: clamp(2.25rem, 6vw, 4rem);
   }
-  .visionMisionUnica .textoBloque {
-    margin-bottom: 20px;
-  }
-}
-.certificacionesSection {
-  width: 100%;
-  background-color: #f7f7f7;
-  padding: 50px 20px;
-  display: flex;
-  justify-content: center;
 
-  h2{
-    font-size: 3.4rem;
-    color: #00123a;
-    padding: 2rem;
-    border-bottom: solid 2px ;
+  p {
+    margin: 0 auto;
+    font-size: 1.15rem;
+    font-weight: 500;
+    line-height: 1.7;
   }
 }
 
-.certificacionesSection .container {
-  display: flex;
-  max-width: 1200px;
-  width: 100%;
-  gap: 40px;
-  align-items: flex-start;
-}
-
-.certificacionesSection .iconos {
-  display: flex;
-  flex-direction: column;
-  gap: 20px;
-}
-
-.certificacionesSection .iconos img {
-  width: 50px;
-  height: 50px;
-  -o-object-fit: contain;
-     object-fit: contain;
-}
-
-.certificacionesSection .textoCertificaciones {
-  flex: 1;
-}
-
-.certificacionesSection .textoCertificaciones h2 {
-  font-size: 2rem;
-  margin-bottom: 20px;
-}
-
-.certificacionesSection .textoCertificaciones ul {
-  list-style: disc;
-  padding-left: 20px;
-  font-size: 1.1rem;
-  line-height: 1.6;
-}
-
-/* Responsive */
-@media (max-width: 768px) {
-  .certificacionesSection .container {
-    flex-direction: column;
-    align-items: center;
-    
-  }
-  .certificacionesSection .iconos {
-    flex-direction: row;
-    flex-wrap: wrap;
-    justify-content: center;
-  }
-  .certificacionesSection .iconos img {
-    margin: 10px;
-  }
-  .certificacionesSection .textoCertificaciones {
-    text-align: center;
-    margin-top: 20px;
-  }
-}
-.premiosHonoresSection {
-  background-color: #ffffff;
-  padding: 60px 20px;
-}
-
-.logosGrid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
-  gap: 30px;
-  justify-items: center;
-  text-align: center;
-}
-
-.logoItem img {
-  max-width: 200px;
-  margin-bottom: 15px;
-}
-
-.logoItem p {
-  font-size: 0.9rem;
-  color: #555;
-}/*# sourceMappingURL=SobreNosotros.module.css.map */
-.certificacionesSection {
-  padding: 40px 20px;
-  background-color: #f8f8f8; 
-}
-
-.containerCertificaciones {
-  max-width: 1200px;
-  margin: 0 auto;
-}
-
-.certificacionesGrid {
-  display: flex;
-  flex-direction: column; 
-  gap: 40px;
-  align-items: center;
-  margin-top: 30px;
-}
-
-.certificacionesLogos {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); 
-  gap: 20px;
-  width: 100%; 
-  max-width: 700px; 
-  margin: 0 auto;
-}
-
-.certificacionesLogos img {
-  width: 100%;
-  height: auto;
-  max-width: 150px; 
-  object-fit: contain;
-  margin: 0 auto; 
-  transition: transform 0.3s ease;
-}
-
-.certificacionesLogos img:hover {
-    transform: scale(1.05);
-}
-
-
-@media (min-width: 900px) {
-  .certificacionesGrid {
-    flex-direction: row;
-    text-align: left;
-    gap: 80px;
-  }
-  
-  .certificacionesLogos {
-    flex: 2; 
-    grid-template-columns: repeat(4, 1fr); 
-  }
-
-  .textoCertificaciones {
-    flex: 1; 
-    text-align: left;
-  }
-}
-
-.textoCertificaciones ul {
-  list-style-type: none;
-  padding-left: 0;
-}
-
-.textoCertificaciones li {
-  font-size: 1rem;
-  line-height: 1.6;
-  margin-bottom: 8px;
-  padding-left: 20px; 
-  position: relative;
-}
-
-.textoCertificaciones li::before {
-  content: "★";
-  color: #38a169;
-  font-weight: bold;
+.eyebrow {
   display: inline-block;
-  width: 1em;
-  margin-left: -1em;
-  position: absolute;
-  left: 0;
+  padding: 0.35rem 1rem;
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-pill);
+  background: var(--glass-soft);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
 }
 
+// ===== Perfiles =====
+.perfil {
+  padding: 5rem 1.5rem;
+  background: var(--color-white);
 
-.premiosHonoresSection {
-  padding: 60px 20px;
-  background-color: #ffffff; 
-  text-align: center;
+  &:nth-of-type(even) {
+    background: var(--color-surface);
+  }
 }
 
-.premiosHonoresSection h2 {
-        font-size: 3.4rem;
-    color: #00123a;
-    padding: 2rem;
-
-}
-.honoresGrid {
+.perfilContenedor {
   display: flex;
-  justify-content: flex-start;
+  align-items: center;
+  gap: 5rem;
+  max-width: 1100px;
   margin: 0 auto;
-  padding: 30px 0; 
-  background-color: white; 
-  border: 2px solid #00123a; 
-  border-radius: 12px;
-  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
-  overflow: hidden;
+}
+
+.invertido .perfilContenedor {
+  flex-direction: row-reverse;
+}
+
+.foto {
   position: relative;
-  align-items: center;
+  flex: 0 1 400px;
+  margin: 0 18px 18px 0;
+
+  &::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    transform: translate(18px, 18px);
+    border: 2px solid var(--color-accent);
+    border-radius: var(--radius-lg);
+  }
 }
 
-.gridContainerInner {
-  display: flex;           
-  flex-wrap: nowrap;       
-  //gap: 20px 10px;
-  width: max-content;     
-  align-items: center;
-  animation: honores-scroll 30s linear infinite;
-  backface-visibility: hidden;
-  transform: translateZ(0);
+.invertido .foto {
+  margin: 0 0 18px 18px;
+
+  &::before {
+    transform: translate(-18px, 18px);
+  }
 }
 
-.honoresGrid:hover .gridContainerInner {
-  animation-play-state: paused;
+.fotoMarco {
+  position: relative;
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  border-radius: var(--radius-lg);
+  background: var(--color-border-light);
+  box-shadow: var(--shadow-card-hover);
+
+  img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 50% 15%;
+  }
 }
 
-.honorItem {
-  background-color: transparent; 
-  padding: 10px 5px;
-  border-radius: 0;
-  box-shadow: none;
-  border-top: none;
-  transition: none;
-  transform: none;
+.perfilTexto {
+  flex: 1;
+  color: var(--color-navy);
 
-  flex: 0 0 auto; 
+  h2 {
+    margin: 0.5rem 0 1.25rem;
+    font-size: clamp(2rem, 4vw, 2.75rem);
+  }
+
+  p {
+    margin: 0 0 1rem;
+    font-size: 1.05rem;
+    line-height: 1.75;
+    color: var(--color-text);
+  }
+
+  :global(.btn) {
+    margin-top: 1rem;
+  }
 }
 
-.honorItem:hover {
-  transform: none;
-  box-shadow: none;
-}
-
-.honorItem img {
-  width: auto;
-  height: 150px;
-  object-fit: contain;
-  margin-bottom: 10px;
-  filter: none;
-}
-
-.honorItem h3 {
-  font-size: 0.9rem;
-  color: #1a202c;
-  margin-bottom: 5px;
-  font-weight: 700;
-}
-
-.honorItem p {
+.rol {
+  display: inline-block;
+  padding: 0.3rem 0.9rem;
+  border-radius: var(--radius-pill);
+  background: var(--color-accent);
+  color: var(--color-white);
   font-size: 0.8rem;
-  color: #4a5568;
-  line-height: 1.4;
-  padding: 0 5px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
 }
 
-.gridContainerInner .honorItem {
-  width: calc((100% - 20px) / 2); 
+// ===== Visión y misión =====
+.visionMision {
+  padding: 6rem 1.5rem;
+  background:
+    linear-gradient(var(--overlay-navy), var(--overlay-navy)),
+    url(../../components/Imagenes/Img/About_Imagen2.webp);
+  background-size: cover;
+  background-position: 50% 70%;
+  background-attachment: fixed;
 }
 
-@media (min-width: 640px) {
-  .gridContainerInner {
-    gap: 20px 15px;
+.vmGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 2rem;
+  max-width: 1150px;
+  margin: 0 auto;
+}
+
+.vmCard {
+  padding: 2.5rem;
+  color: var(--color-white);
+  background: var(--glass-soft);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-lg);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+
+  h2 {
+    margin: 0.5rem 0 1rem;
+    font-size: clamp(1.75rem, 3vw, 2.25rem);
   }
-  .gridContainerInner .honorItem {
-    width: calc((100% - 30px) / 3);
+
+  p {
+    margin: 0;
+    line-height: 1.75;
   }
 }
 
-@media (min-width: 1024px) {
-  .gridContainerInner {
-    gap: 20px 20px;
-  }
-  .gridContainerInner .honorItem {
-    width: calc((100% - 100px) / 6); 
+.vmNumero {
+  font-size: 3.5rem;
+  font-weight: 700;
+  line-height: 1;
+  color: var(--color-accent-light);
+}
+
+// ===== Certificaciones =====
+.certificaciones {
+  padding: 6rem 1.5rem;
+  background: var(--color-white);
+}
+
+.certContenedor {
+  max-width: 1100px;
+  margin: 0 auto;
+
+  h2 {
+    margin: 0 0 3rem;
+    text-align: center;
+    font-size: clamp(2rem, 4.5vw, 3rem);
+    color: var(--color-navy);
   }
 }
 
-@keyframes honores-scroll {
+.certGrid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 3rem;
+  align-items: center;
+}
+
+.logos {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1rem;
+}
+
+.logoItem {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 1;
+  padding: 0.75rem;
+  background: var(--color-white);
+  border: 1px solid var(--color-border-light);
+  border-radius: var(--radius-sm);
+  box-shadow: var(--shadow-sm);
+
+  img {
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+  }
+}
+
+.lista {
+  display: grid;
+  gap: 0.85rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  li {
+    position: relative;
+    padding-left: 2rem;
+    color: var(--color-navy);
+    font-weight: 500;
+    line-height: 1.5;
+
+    &::before {
+      content: '✓';
+      position: absolute;
+      left: 0;
+      top: 0.1rem;
+      display: grid;
+      place-items: center;
+      width: 1.3rem;
+      height: 1.3rem;
+      border-radius: 50%;
+      background: var(--color-accent);
+      color: var(--color-white);
+      font-size: 0.75rem;
+      font-weight: 700;
+    }
+  }
+}
+
+// ===== Premios =====
+.premios {
+  padding: 5rem 0;
+  background: var(--color-surface);
+  overflow: hidden;
+
+  h2 {
+    margin: 0 0 2.5rem;
+    text-align: center;
+    font-size: clamp(2rem, 4.5vw, 3rem);
+    color: var(--color-navy);
+  }
+}
+
+.marquee {
+  &:hover .pista {
+    animation-play-state: paused;
+  }
+}
+
+.pista {
+  display: flex;
+  width: max-content;
+  align-items: center;
+  animation: premios-scroll 35s linear infinite;
+}
+
+.premioItem {
+  flex: 0 0 auto;
+  padding: 0 2rem;
+
+  img {
+    display: block;
+    width: auto;
+    height: 120px;
+    object-fit: contain;
+  }
+}
+
+@keyframes premios-scroll {
   from {
     transform: translateX(0);
   }
   to {
     transform: translateX(-50%);
+  }
+}
+
+// ===== Responsive =====
+@media (max-width: 900px) {
+  .perfilContenedor,
+  .invertido .perfilContenedor {
+    flex-direction: column;
+    gap: 3rem;
+  }
+
+  .foto {
+    flex: none;
+    width: min(100%, 360px);
+  }
+
+  .certGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .visionMision {
+    background-attachment: scroll;
+  }
+}
+
+@media (max-width: 480px) {
+  .logos {
+    grid-template-columns: repeat(2, 1fr);
   }
 }

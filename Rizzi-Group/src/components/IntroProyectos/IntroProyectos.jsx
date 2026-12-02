@@ -1,34 +1,32 @@
-import styles from './IntroProyectos.module.css'
-import casaImg from '../Imagenes/Img/mundi.png'
+import { Link } from 'react-router-dom';
+import styles from './IntroProyectos.module.scss';
+import { home, images } from '../../data/home';
+import { useLang } from '../../i18n/LanguageContext';
 
 export default function IntroProyectos() {
+  const { lang } = useLang();
+  const { introProyectos } = home[lang];
+
   return (
     <section className={styles.introProyectos}>
       <div className={styles.contenedor}>
         <div className={styles.texto}>
-          <h2 className={styles.titulo}>
-            introducción a proyectos
-          </h2>
-          <p>
-            Con sus más de 25 años de experiencia, Rizzi Group presenta una propuesta 
-            innovadora que revoluciona la forma de acceder a una propiedad en 
-            Estados Unidos. Con un esquema mucho más dinámico y flexible, pensado 
-            especialmente para las familias latinoamericanas, se abre la puerta a un de 
-            vida global, con beneficios que van más allá de la compra tradicional de 
-            bienes raíces. Grupo Rizzi te invita: ¡Vive la experiencia!
-          </p>
-          <a href="/contacto" className={styles.boton}>
-            Contáctanos
-          </a>
+          <h2 className={styles.titulo}>{introProyectos.title}</h2>
+          <p>{introProyectos.text}</p>
+          <Link to="/contacto" className="btn btn--primary">
+            {introProyectos.cta}
+          </Link>
         </div>
         <div className={styles.imagen}>
           <img
-            src={casaImg}
-            alt="Imagen representativa de propiedades globales"
+            src={images.mundiImg}
+            alt={introProyectos.imageAlt}
             className={styles.casaImg}
+            loading="lazy"
+            decoding="async"
           />
         </div>
       </div>
     </section>
-  )
+  );
 }

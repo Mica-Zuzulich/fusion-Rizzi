@@ -1,35 +1,32 @@
-import styles from './SobreAngela.module.css'
-import Home_Imagen3 from '../Imagenes/Img/About_Imagen1.png'
+import { Link } from 'react-router-dom';
+import styles from './SobreAngela.module.scss';
+import { home, images } from '../../data/home';
+import { useLang } from '../../i18n/LanguageContext';
 
 export default function SobreAngela() {
+  const { lang } = useLang();
+  const { sobreAngela } = home[lang];
+
   return (
     <section className={styles.sobreAngela}>
       <div className={styles.contenedor}>
         <div className={styles.imagen}>
-          <img 
-            src={Home_Imagen3} 
-            alt="Imagen sobre Angela y su trayectoria profesional" 
-          />
+          <div className={styles.marco}>
+            <img src={images.aboutImg} alt={sobreAngela.imageAlt} loading="lazy" decoding="async" />
+          </div>
+          <div className={styles.badge}>
+            <strong>{sobreAngela.badge.value}</strong>
+            <span>{sobreAngela.badge.label}</span>
+          </div>
         </div>
-
         <div className={styles.texto}>
-          <h2>Sobre Angela</h2>
-          <p>
-            Con más de 25 años de experiencia, Angela ha acompañado a personas y
-            organizaciones en procesos de crecimiento, transformación y toma
-            de decisiones estratégicas, siempre con una mirada humana y
-            profesional.
-          </p>
-          <button className={styles.boton}>
-            <a
-              href="/sobre-nosotros"
-              style={{ color: 'inherit', textDecoration: 'none' }}
-            >
-              Conocé más
-            </a>
-          </button>
+          <h2>{sobreAngela.title}</h2>
+          <p>{sobreAngela.text}</p>
+          <Link to="/sobre-nosotros" className="btn btn--accent">
+            {sobreAngela.cta}
+          </Link>
         </div>
       </div>
     </section>
-  )
+  );
 }

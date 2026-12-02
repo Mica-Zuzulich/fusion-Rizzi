@@ -1,88 +1,68 @@
-import { useState } from "react";
-import { NavLink, Link } from "react-router-dom";
-import styles from "./Navbar.module.css";
-import Logo_Rizzi_Color_Header from "../Imagenes/Logos/Logo_Rizzi_Color_Header.png";
-import { FaFacebook, FaInstagram, FaYoutube } from 'react-icons/fa';
-import { FaXTwitter } from 'react-icons/fa6';
+import { useState } from 'react';
+import { NavLink, Link } from 'react-router-dom';
+import styles from './Navbar.module.scss';
+import Logo from '../Imagenes/Logos/Logo_Rizzi_Color_Header.png';
+import SocialLinks from '../SocialLinks/SocialLinks';
+import { navLinks } from '../../data/navigation';
+import { LANGS, useLang } from '../../i18n/LanguageContext';
 
 export default function Navbar() {
   const [menuAbierto, setMenuAbierto] = useState(false);
-
-  const toggleMenu = () => {
-    setMenuAbierto(!menuAbierto);
-  };
+  const { lang, setLang, t } = useLang();
 
   return (
     <header className={styles.header}>
       <div className={styles.navbar}>
-        {/* Logo */}
         <Link to="/" className={styles.logo}>
-          <img
-            src={Logo_Rizzi_Color_Header}
-            alt="Rizzi Group - Home"
-            className={styles.logoImg}
-          />
+          <img src={Logo} alt={t.homeAria} className={styles.logoImg} />
         </Link>
 
-        {/* Botón hamburguesa */}
-        <button className={styles.menuBtn} onClick={toggleMenu}>
+        <button
+          type="button"
+          className={styles.menuBtn}
+          onClick={() => setMenuAbierto((abierto) => !abierto)}
+          aria-label={menuAbierto ? t.closeMenu : t.openMenu}
+          aria-expanded={menuAbierto}
+          aria-controls="menu-principal"
+        >
           ☰
         </button>
 
-        {/* Navegación */}
-        <nav className={`${styles.nav} ${menuAbierto ? styles.navVisible : ""}`}>
-          <NavLink
-            to="/"
-            className={({ isActive }) =>
-              isActive ? `${styles.link} ${styles.activo}` : styles.link
-            }
-            onClick={() => setMenuAbierto(false)}
-          >
-            Home
-          </NavLink>
-          <NavLink
-            to="/proyectos"
-            className={({ isActive }) =>
-              isActive ? `${styles.link} ${styles.activo}` : styles.link
-            }
-            onClick={() => setMenuAbierto(false)}
-          >
-            Proyectos
-          </NavLink>
-          <NavLink
-            to="/sobre-nosotros"
-            className={({ isActive }) =>
-              isActive ? `${styles.link} ${styles.activo}` : styles.link
-            }
-            onClick={() => setMenuAbierto(false)}
-          >
-            Sobre Nosotros
-          </NavLink>
-          <NavLink
-            to="/contacto"
-            className={({ isActive }) =>
-              isActive ? `${styles.link} ${styles.activo}` : styles.link
-            }
-            onClick={() => setMenuAbierto(false)}
-          >
-            Contacto
-          </NavLink>
+        <nav
+          id="menu-principal"
+          aria-label={t.mainNav}
+          className={`${styles.nav} ${menuAbierto ? styles.navVisible : ''}`}
+        >
+          {navLinks.map(({ to, key }) => (
+            <NavLink
+              key={to}
+              to={to}
+              className={({ isActive }) =>
+                isActive ? `${styles.link} ${styles.activo}` : styles.link
+              }
+              onClick={() => setMenuAbierto(false)}
+            >
+              {t.nav[key]}
+            </NavLink>
+          ))}
         </nav>
 
-        {/* Redes Sociales */}
-        <div className={styles.redes}>
-          <a href="#" className={styles.iconoRed} aria-label="Facebook">
-            <FaFacebook />
-          </a>
-          <a href="#" className={styles.iconoRed} aria-label="Instagram">
-            <FaInstagram />
-          </a>
-          <a href="#" className={styles.iconoRed} aria-label="Twitter">
-            <FaXTwitter />
-          </a>
-          <a href="#" className={styles.iconoRed} aria-label="YouTube">
-            <FaYoutube />
-          </a>
+        <div className={styles.derecha}>
+          <div className={styles.idiomas} role="group" aria-label={t.langLabel}>
+            {LANGS.map((code) => (
+              <button
+                key={code}
+                type="button"
+                lang={code}
+                className={`${styles.idioma} ${lang === code ? styles.idiomaActivo : ''}`}
+                aria-pressed={lang === code}
+                onClick={() => setLang(code)}
+              >
+                {code.toUpperCase()}
+              </button>
+            ))}
+          </div>
+          <SocialLinks containerClassName={styles.redes} linkClassName={styles.iconoRed} />
         </div>
       </div>
     </header>

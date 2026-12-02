@@ -1,79 +1,72 @@
 @charset "UTF-8";
-@import url("https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap");
 * {
-  font-family: "Montserrat", sans-serif;
   margin: 0;
-  box-sizing: border-box
+  box-sizing: border-box;
 }
 
 .servicios {
   text-align: center;
   padding: 2rem 2rem;
-  background-color: #fff;
-  color: #00123a;
+  background-color: var(--color-white);
+  color: var(--color-navy);
   width: 94%;
   margin: 60px auto;
-
 }
 
 .servicios h2 {
-  font-size: 3.5rem;
+  font-size: clamp(2rem, 4.5vw, 3.5rem);
   margin-bottom: 2rem;
 }
 
 /* Contenedor de las tarjetas */
 .grid {
   display: flex;
-  justify-content: center; 
-  flex-wrap: wrap; 
-  gap: 3rem; 
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 1.75rem;
 }
 
 /* Cada tarjeta */
 .card {
-  flex: 1 1 200px; 
-  max-width: 320px;
-  background: linear-gradient(145deg, #ffffff, #e6e6e6); 
-  border-radius: 16px;
-  padding: 2rem 1.5rem;
-  box-shadow: 8px 8px 16px rgba(0, 0, 0, 0.15), -4px -4px 12px rgba(255, 255, 255, 0.6); 
+  flex: 1 1 220px;
+  max-width: 290px;
+  background: var(--color-white);
+  border: 1px solid var(--color-border-light);
+  border-radius: var(--radius-md);
+  padding: 2.25rem 1.5rem;
+  box-shadow: var(--shadow-card);
   text-align: center;
-  transition: all 0.3s ease;
+  transition:
+    transform 0.4s var(--ease),
+    box-shadow 0.4s var(--ease);
   display: flex;
   flex-direction: column;
   align-items: center;
-  justify-content: space-around;
+  justify-content: flex-start;
 
   &:hover {
-    transform: translateY(-6px);
-    box-shadow: 12px 12px 20px rgba(0, 0, 0, 0.2), -6px -6px 16px rgba(255, 255, 255, 0.7);
-    transform: scale(1.1);
+    transform: translateY(-8px);
+    box-shadow: var(--shadow-card-hover);
   }
 
-  button{
-    background-color:#00123a00;
-  }
-
-  .botonPrestamo{
-    background-color: #00123a !important;
-    transition: all 0.5s;
-    &:hover{
-      transform: scale(1.1);
-    }
+  :global(.btn) {
+    margin-top: auto;
+    font-size: 0.9rem;
+    padding: 0.8rem 1.2rem;
   }
 }
 
 .cardImg {
-  width: 40%; 
+  width: 72px;
   object-fit: contain;
-  filter: drop-shadow(0 2px 4px rgba(0, 8, 53, 0.2)); 
+  filter: var(--drop-shadow-navy);
   transition: transform 0.3s ease;
-  margin-bottom: 10px;
+  margin-bottom: 1.25rem;
 }
 
 .card h3 {
-  font-size: 1.3rem;
-  color: #00123a;
+  font-size: 1.05rem;
+  color: var(--color-navy);
   font-weight: 700;
   margin-bottom: 1rem;
   letter-spacing: 0.5px;
@@ -81,16 +74,12 @@
 }
 
 .card p {
-  font-size: 1.2rem;
-  color: #00123a;
-  line-height: 1.5;
+  font-size: 1rem;
+  color: var(--color-text-muted);
+  line-height: 1.6;
   max-width: 260px;
   font-weight: 500;
   margin-bottom: 1.2rem;
-}
-
-.card:hover {
-  transform: translateY(-5px);
 }
 
 /* Responsive */
@@ -106,7 +95,8 @@
     align-items: center;
   }
   .card {
-    max-width: 90%;
+    max-width: 100%;
+    width: 100%;
     margin-bottom: 1rem;
   }
 }

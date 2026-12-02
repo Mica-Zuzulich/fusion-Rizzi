@@ -1,22 +1,20 @@
-import styles from './Hero.module.css';
-import Home_Hero from '../Imagenes/Img/Home_Hero.jpg';
-import Logo_Blanco_Home from '../Imagenes/Logos/Logo_Blanco_Home.png';
+import styles from './Hero.module.scss';
+import Logo from '../Imagenes/Logos/Logo_Blanco_Home.png';
+import { home } from '../../data/home';
+import { useLang } from '../../i18n/LanguageContext';
 
 export default function Hero() {
+  const { lang } = useLang();
+  const { hero } = home[lang];
+
   return (
     <section className={styles.hero}>
       <div className={styles.covertor}></div>
-
       <div className={styles.texto}>
         <div className={styles.logo}>
-          <img
-            src={Logo_Blanco_Home}
-            alt="Rizzi Group"
-            className={styles.logoHero}
-          />
+          <img src={Logo} alt={hero.logoAlt} className={styles.logoHero} />
         </div>
-
-        <h1>Grupo Inmobiliario</h1>
+        <h1>{hero.title}</h1>
       </div>
     </section>
   );

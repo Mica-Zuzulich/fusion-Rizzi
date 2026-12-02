@@ -1,29 +1,35 @@
-import styles from './Inversiones.module.css'
-import imgInversiones from '../Imagenes/Img/imgInversiones.jpg'
+import { Link } from 'react-router-dom';
+import styles from './Inversiones.module.scss';
+import { home, images } from '../../data/home';
+import { useLang } from '../../i18n/LanguageContext';
 
 export default function Inversiones() {
+  const { lang } = useLang();
+  const { inversiones } = home[lang];
+
   return (
     <section className={styles.inversiones}>
       <div className={styles.contenedor}>
         <div className={styles.texto}>
-          <h2>Inversiones a nivel <span>Internacional</span></h2>
-          <p>
-            Lorem ipsum dolor sit amet, consectetuer adipiscing elit, sed diam 
-            nonummy nibh euismod tincidunt ut laoreet dolore magna aliquam erat 
-            volutpat. Ut wisi enim ad minim veniam, quis nostrud exercitation 
-            ullamcorper suscipit lobortis nisl ut aliquip ex ea commodo consequat. 
-            Duis autem vel eum iriure dolor in hendrerit in vulputate velit esse 
-            molestie consequat, vel illum dolore eu feugiat nulla facilisis at vero 
-            eros et accumsan.
-          </p>
-           <button className={styles.boton}>
-                    <a href="contacto" style={{ color: 'inherit', textDecoration: 'none' }}>Contáctanos</a>
-                  </button>
+          <h2>
+            {inversiones.titleStart} <span>{inversiones.highlight}</span>
+            {inversiones.titleEnd ? ` ${inversiones.titleEnd}` : ''}
+          </h2>
+          <p>{inversiones.text}</p>
+          <Link to="/contacto" className="btn btn--primary">
+            {inversiones.cta}
+          </Link>
         </div>
         <div className={styles.imagen}>
-          {<img className={styles.imgInversiones} src={imgInversiones} alt="Inversiones" />}
+          <img
+            className={styles.imgInversiones}
+            src={images.inversionesImg}
+            alt={inversiones.imageAlt}
+            loading="lazy"
+            decoding="async"
+          />
         </div>
       </div>
     </section>
-  )
+  );
 }

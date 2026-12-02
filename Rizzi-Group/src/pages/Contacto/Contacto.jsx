@@ -1,57 +1,73 @@
-import ContactoForm from '../../components/ContactoForm/ContactoForm';
-import styles from './Contacto.module.css';
-import Logo_Rizzi_Color_Header from "../../components/Imagenes/Logos/Logo_Rizzi_Color_Header.png";
-import { FaFacebook, FaInstagram, FaYoutube } from 'react-icons/fa';
-import { FaXTwitter } from 'react-icons/fa6';
+import styles from './Contacto.module.scss';
+import Logo from '../../components/Imagenes/Logos/Logo_Rizzi_Color_Header.png';
+import SocialLinks from '../../components/SocialLinks/SocialLinks';
+import { contact, site } from '../../data/site';
+import { team, buildWhatsAppUrl } from '../../data/team';
+import { home } from '../../data/home';
+import { useLang } from '../../i18n/LanguageContext';
 
-export default function Contacto() {
+export default function Contacto({ embedded = false }) {
+  const { lang, t } = useLang();
+  const { contactoSection } = home[lang];
+  const [angela] = team;
+  const Titulo = embedded ? 'h2' : 'h1';
+  const Subtitulo = embedded ? 'h3' : 'h2';
+
   return (
-    <section className={styles.contacto}>
+    <section className={styles.contacto} aria-labelledby="contacto-titulo">
       <div className={styles.container}>
-        <h1 className={styles.tituloPrincipal}>Contáctanos</h1>
+        <Titulo id="contacto-titulo" className={styles.tituloPrincipal}>
+          {contactoSection.title}
+        </Titulo>
         <div className={styles.mainGrid}>
-          {/* Columna Izquierda: Introducción y Formulario */}
-          <div className={styles.formCol}>
-            <p className={styles.bajada}>
-              Te asesoramos en cada paso del proceso para que tu inversión sea segura y personalizada.
-            </p>
-            <div className={styles.formWrapper}>
-              <ContactoForm />
+          <div className={styles.introCol}>
+            <p className={styles.bajada}>{contactoSection.text}</p>
+            <div className={styles.acciones}>
+              <a href={`mailto:${contact.email}`} className="btn btn--primary">
+                {t.contact.email}
+              </a>
+              {team.map((persona) => {
+                const nombre = persona.name.split(' ')[0];
+                return (
+                  <a
+                    key={persona.id}
+                    href={buildWhatsAppUrl(persona.whatsapp, t.whatsappMessage(nombre))}
+                    className="btn btn--primary"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    {t.contact.whatsapp(nombre, persona.whatsapp.country)}
+                  </a>
+                );
+              })}
             </div>
           </div>
 
-          {/* Columna Derecha: Logo e Info de Angela */}
           <div className={styles.infoCol}>
             <div className={styles.logoContainer}>
-              <img src={Logo_Rizzi_Color_Header} alt="Rizzi Group Logo" className={styles.logo} />
+              <img src={Logo} alt={site.name} className={styles.logo} />
             </div>
-            
+
             <div className={styles.perfil}>
-              <h2 className={styles.nombre}>Angela Rizzi</h2>
-              <p className={styles.cargo}>Broker Associate</p>
-              <p className={styles.certificaciones}>GRI, CRS, TRC, REO Certified</p>
+              <Subtitulo className={styles.nombre}>{angela.name}</Subtitulo>
+              <p className={styles.cargo}>{angela[lang].title}</p>
+              <p className={styles.certificaciones}>{angela.certifications}</p>
             </div>
 
-            <div className={styles.datosContacto}>
-              <p>101 Crandon Blvd. Suite 276 Key Biscayne FL 33149</p>
-              <p className={styles.telefono}>+1 786-853-9853</p>
-              <p className={styles.email}>investments.rizzi@gmail.com</p>
-            </div>
+            <address className={styles.datosContacto}>
+              <p>{contact.address}</p>
+              <p className={styles.telefono}>
+                <a href={`tel:${contact.phone.replace(/[^+\d]/g, '')}`}>{contact.phone}</a>
+              </p>
+              <p className={styles.email}>
+                <a href={`mailto:${contact.email}`}>{contact.email}</a>
+              </p>
+            </address>
 
-            <div className={styles.socialIcons}>
-              <a href="#" className={styles.iconCircle} aria-label="Facebook">
-                <FaFacebook />
-              </a>
-              <a href="#" className={styles.iconCircle} aria-label="Instagram">
-                <FaInstagram />
-              </a>
-              <a href="#" className={styles.iconCircle} aria-label="Twitter">
-                <FaXTwitter />
-              </a>
-              <a href="#" className={styles.iconCircle} aria-label="YouTube">
-                <FaYoutube />
-              </a>
-            </div>
+            <SocialLinks
+              containerClassName={styles.socialIcons}
+              linkClassName={styles.iconCircle}
+            />
           </div>
         </div>
       </div>

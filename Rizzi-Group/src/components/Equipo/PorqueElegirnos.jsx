@@ -1,48 +1,27 @@
-import styles from './PorqueElegirnos.module.css'
-import Home_IconoTick from '../Imagenes/Íconos/Home_IconoTick.png'
+import styles from './PorqueElegirnos.module.scss';
+import Tick from '../Imagenes/Íconos/Home_IconoTick.png';
+import { home } from '../../data/home';
+import { useLang } from '../../i18n/LanguageContext';
 
 export default function PorqueElegirnos() {
+  const { lang } = useLang();
+  const { porqueElegirnos } = home[lang];
+
   return (
     <section className={styles.porque}>
       <div className={styles.contenedor}>
         <div className={styles.texto}>
-          <h2>¿Por qué elegirnos?</h2>
-
+          <h2>{porqueElegirnos.title}</h2>
           <ul>
-            <li>
-              <img
-                src={Home_IconoTick}
-                alt="Icono de verificación"
-              />
-              Más de 25 años de experiencia profesional
-            </li>
-
-            <li>
-              <img
-                src={Home_IconoTick}
-                alt="Icono de verificación"
-              />
-              Acompañamiento personalizado y humano
-            </li>
-
-            <li>
-              <img
-                src={Home_IconoTick}
-                alt="Icono de verificación"
-              />
-              Enfoque estratégico orientado a resultados
-            </li>
-
-            <li>
-              <img
-                src={Home_IconoTick}
-                alt="Icono de verificación"
-              />
-              Compromiso, confianza y profesionalismo
-            </li>
+            {porqueElegirnos.items.map((item) => (
+              <li key={item}>
+                <img src={Tick} alt="" aria-hidden="true" />
+                {item}
+              </li>
+            ))}
           </ul>
         </div>
       </div>
     </section>
-  )
+  );
 }

@@ -1,0 +1,187 @@
+// Estilos globales: tokens de diseño (única fuente de colores), reset y accesibilidad.
+// Cualquier color usado en los módulos .scss debe salir de acá.
+
+:root {
+  // Marca
+  --color-navy: #00123a;
+  --color-navy-dark: #141e2e;
+  --color-navy-deep: #0a1944;
+  --color-slate: #1e3a5f;
+  --color-accent: #c2865a;
+  --color-accent-light: #c59668;
+
+  // Neutros
+  --color-white: #fff;
+  --color-black: #000;
+  --color-dark: #1a202c;
+  --color-text: #333;
+  --color-text-muted: #4a5568;
+  --color-surface: #f5f5f5;
+  --color-border: #ddd;
+  --color-border-light: #eee;
+
+  // Semánticos
+  --color-link: #0077b6;
+  --color-success: #38a169;
+  --color-danger: #990707;
+  --color-whatsapp: #25d366;
+  --color-transparent: rgba(0, 20, 58, 0);
+
+  // Overlays / sombras
+  --overlay-navy: rgba(21, 27, 49, 0.65);
+  --overlay-navy-soft: rgba(21, 27, 49, 0.55);
+  --overlay-blue: rgba(63, 104, 199, 0.67);
+  --overlay-black: rgba(0, 0, 0, 0.4);
+  --shadow-sm: 0 2px 6px rgba(0, 0, 0, 0.1);
+  --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.2);
+  --shadow-lg: 0 5px 20px rgba(0, 0, 0, 0.15);
+  --shadow-neumorph: 8px 8px 16px rgba(0, 0, 0, 0.15), -4px -4px 12px rgba(255, 255, 255, 0.6);
+  --shadow-neumorph-hover:
+    12px 12px 20px rgba(0, 0, 0, 0.2), -6px -6px 16px rgba(255, 255, 255, 0.7);
+  --drop-shadow-navy: drop-shadow(0 2px 4px rgba(0, 8, 53, 0.2));
+
+  --glass-white: rgba(255, 255, 255, 0.85);
+  --glass-soft: rgba(255, 255, 255, 0.08);
+  --glass-border: rgba(255, 255, 255, 0.25);
+  --overlay-hero: linear-gradient(
+    180deg,
+    rgba(0, 18, 58, 0.55) 0%,
+    rgba(0, 18, 58, 0.35) 45%,
+    rgba(0, 18, 58, 0.75) 100%
+  );
+
+  // Forma y movimiento
+  --radius-sm: 10px;
+  --radius-md: 20px;
+  --radius-lg: 28px;
+  --radius-pill: 999px;
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --shadow-card: 0 1px 2px rgba(0, 18, 58, 0.06), 0 12px 32px -12px rgba(0, 18, 58, 0.18);
+  --shadow-card-hover: 0 2px 4px rgba(0, 18, 58, 0.08), 0 24px 48px -16px rgba(0, 18, 58, 0.28);
+  --header-height: 72px;
+
+  // Tipografía
+  --font-main: 'Montserrat', sans-serif;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+h1,
+h2,
+h3 {
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+
+p {
+  text-wrap: pretty;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-main);
+  color: var(--color-text);
+  background-color: var(--color-white);
+  line-height: 1.6;
+}
+
+img {
+  max-width: 100%;
+}
+
+:focus-visible {
+  outline: 3px solid var(--color-accent);
+  outline-offset: 2px;
+}
+
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  z-index: 1000;
+  padding: 0.75rem 1rem;
+  background: var(--color-navy);
+  color: var(--color-white);
+
+  &:focus {
+    left: 0;
+  }
+}
+
+// Botones compartidos
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.95rem 1.9rem;
+  border: 2px solid transparent;
+  border-radius: var(--radius-pill);
+  font: inherit;
+  font-size: 1rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    transform 0.3s var(--ease),
+    background-color 0.3s var(--ease),
+    color 0.3s var(--ease),
+    box-shadow 0.3s var(--ease);
+
+  &:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-card);
+  }
+}
+
+.btn--primary {
+  background-color: var(--color-navy);
+  color: var(--color-white);
+
+  &:hover {
+    background-color: var(--color-accent);
+  }
+}
+
+.btn--accent {
+  background-color: var(--color-accent);
+  color: var(--color-white);
+
+  &:hover {
+    background-color: var(--color-accent-light);
+  }
+}
+
+.btn--ghost {
+  border-color: var(--color-white);
+  color: var(--color-white);
+  background: transparent;
+
+  &:hover {
+    background-color: var(--color-white);
+    color: var(--color-navy);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

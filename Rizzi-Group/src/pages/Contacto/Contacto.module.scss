@@ -1,204 +1,197 @@
-@import url('https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap');
-
-* {
-  font-family: "Montserrat", sans-serif;
-  margin: 0;
-  box-sizing: border-box;
-}
-
 .contacto {
-  text-align: center;
-  padding: 4rem 2rem;
-  background-color: #f2f4f4;
   width: 100%;
+  min-height: auto;
+  background: linear-gradient(to bottom, var(--color-border-light) 0%, var(--color-white) 100%);
+  padding-top: 120px;
+  padding-bottom: 4rem;
+}
 
-  .contactoMargenes {
-    width: 94%;
-    max-width: 1200px;
-    margin: auto;
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 2rem;
+}
+
+.tituloPrincipal {
+  font-size: clamp(1.75rem, 4vw, 3rem);
+  font-weight: 700;
+  color: var(--color-navy-deep);
+  margin: 0 0 1rem 0;
+}
+
+.mainGrid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6rem;
+  align-items: start;
+  margin-top: 2rem;
+}
+
+/* Columna izquierda - Introducción y canales de contacto */
+.introCol {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+
+.bajada {
+  font-size: 1.125rem;
+  line-height: 1.6;
+  color: var(--color-slate);
+  margin: 0;
+}
+
+.acciones {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  align-items: flex-start;
+}
+
+.enlace {
+  color: var(--color-navy-deep);
+  font-weight: 600;
+}
+
+/* Columna derecha - Información */
+.infoCol {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 2rem;
+}
+
+.logoContainer {
+  margin-bottom: 1rem;
+}
+
+.logo {
+  width: 280px;
+  height: auto;
+}
+
+.perfil {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.nombre {
+  font-size: 2rem;
+  font-weight: 700;
+  color: var(--color-navy-deep);
+  margin: 0;
+}
+
+.cargo {
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: var(--color-navy-deep);
+  margin: 0;
+}
+
+.certificaciones {
+  font-size: 1.125rem;
+  color: var(--color-navy-deep);
+  margin: 0;
+}
+
+.datosContacto {
+  font-style: normal;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  margin-top: 1rem;
+}
+
+.datosContacto p {
+  font-size: 1rem;
+  color: var(--color-slate);
+  margin: 0;
+  line-height: 1.6;
+}
+
+.telefono,
+.email {
+  a {
+    color: inherit;
+  }
+  color: var(--color-navy-deep);
+}
+
+/* Iconos de redes sociales */
+.socialIcons {
+  display: flex;
+  gap: 1rem;
+  margin-top: 1rem;
+}
+
+.iconCircle {
+  width: 45px;
+  height: 45px;
+  background-color: var(--color-navy-deep);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--color-white);
+  font-size: 1.25rem;
+  transition: all 0.3s ease;
+  cursor: pointer;
+  text-decoration: none;
+}
+
+.iconCircle:hover {
+  background-color: var(--color-accent-light);
+  transform: translateY(-3px);
+}
+
+/* Responsive */
+@media (max-width: 968px) {
+  .contacto {
+    padding-top: 100px;
   }
 
-  h1 {
+  .tituloPrincipal {
     font-size: 2.5rem;
-    color: #0a1944;
-    margin-bottom: 1rem;
   }
 
-  > p {
-    font-size: 1.2rem;
-    color: #0a1944;
-    margin-bottom: 2rem;
+  .mainGrid {
+    grid-template-columns: 1fr;
+    gap: 4rem;
   }
 
-  h2 {
-    text-align: left;
-    font-size: 4rem;
-    color: #0a1944;
-  }
-
-  button {
-    background: #141e2e;
-    color: white;
-    border: none;
-    padding: 1.2rem;
-    border-radius: 50px;
-    cursor: pointer;
-    width: 140px;
-    font-size: 1.3rem;
-    font-weight: bold;
-
-    &:hover {
-      opacity: 0.9;
-      background-color: burlywood;
-    }
-  }
-
-  h3 {
-    display: inline-block;
-    padding: 0.2rem 0;
-    margin-top: 1rem;
-    font-size: 1.7rem;
-    color: #0a1944;
-    border-bottom: solid 3px #c59668;
-  }
-
-  .certi {
-    margin-top: 10px;
-    font-size: 1.7rem;
-    margin-bottom: 6rem;
-  }
-
-  .formContainer {
-    display: flex;
-    justify-content: center;
-    align-items: stretch;
-    flex-wrap: wrap;
-    gap: 2rem;
-    margin-top: 2rem;
-  }
-
-  .info {
-    flex: 1;
-    min-width: 300px;
-    max-width: 500px;
-    padding-left: 2rem;
-    border-radius: 10px;
-    text-align: left;
-
-    .logo {
-      border-radius: 6px;
-      display: flex;
-      justify-content: left;
-      align-items: left;
-      overflow: hidden;
-      min-width: 200px;
-      margin-left: -2rem;
-
-      img {
-        width: 50%;
-      }
-    }
-  }
-
-  .datos {
-    display: grid;
-    align-items: end;
-
-    p {
-      font-size: 1.2rem;
-      padding-top: 10px;
-    }
-  }
-
-  p {
-    font-weight: 500;
+  .infoCol {
+    order: -1;
   }
 }
 
-/* --- Responsive (Tablet) --- */
-@media (max-width: 992px) {
+@media (max-width: 640px) {
   .contacto {
-    .formContainer {
-      flex-direction: column;
-      align-items: center;
-    }
-
-    .info {
-      max-width: 100%;
-      width: 100%;
-    }
+    padding-top: 90px;
+    padding-bottom: 2rem;
   }
-}
 
-/* --- Responsive (Mobile) --- */
-@media (max-width: 768px) {
-  .contacto {
-    padding: 3rem 1rem;
+  .container {
+    padding: 0 1rem;
+  }
 
-    h1 {
-      font-size: 2rem;
-    }
+  .tituloPrincipal {
+    font-size: 2rem;
+  }
 
-    > p {
-      font-size: 1rem;
-      padding: 0 0.5rem;
-    }
+  .logo {
+    width: 220px;
+  }
 
-    h2 {
-      font-size: 2rem;
-      text-align: center;
-    }
+  .nombre {
+    font-size: 1.75rem;
+  }
 
-    h3 {
-      font-size: 1.4rem;
-      margin-top: 0.5rem;
-    }
-
-    .certi {
-      font-size: 1.4rem;
-      margin-bottom: 3rem;
-    }
-
-    .formContainer {
-      flex-direction: column;
-      align-items: center;
-      gap: 2rem;
-    }
-
-    .info {
-      width: 100%;
-      padding-left: 0;
-      text-align: center;
-      margin-bottom: 2rem;
-
-      .logo {
-        justify-content: center;
-        margin: 0 auto;
-        min-width: unset;
-
-        img {
-          width: 60%;
-          max-width: 150px;
-        }
-      }
-    }
-
-    .datos {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-
-      p {
-        font-size: 1rem;
-        padding-top: 5px;
-      }
-    }
-
-    button {
-      width: 100%;
-      max-width: 200px;
-      font-size: 1.1rem;
-      padding: 1rem;
-    }
+  .iconCircle {
+    width: 40px;
+    height: 40px;
+    font-size: 1.1rem;
   }
 }
