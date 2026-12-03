@@ -11,16 +11,13 @@ export const proyectosIntro = {
   },
 };
 
-const lorem =
-  'Lorem ipsum dolor sit amet, consectetuer adipiscing elit, sed diam nonummy nibh euismod tincidunt ut laoreet dolore magna aliquam erat volutpat. Ut wisi enim ad minim veniam, quis nostrud exerci tation ullamcorper suscipit lobortis nisl ut aliquip ex ea commodo consequat.';
-
-// `className` apunta a la clase de imagen de fondo definida en Proyectos.module.scss.
+// `text` es opcional. `className` apunta a la clase de imagen de fondo definida en Proyectos.module.scss.
 export const proyectos = [
   {
     id: 'orlando',
     className: 'miami',
-    es: { place: 'Orlando, Florida', title: 'Resort de lujo en Orlando', text: lorem },
-    en: { place: 'Orlando, Florida', title: 'Luxury resort in Orlando', text: lorem },
+    es: { place: 'Orlando, Florida', title: 'Resort de lujo en Orlando' },
+    en: { place: 'Orlando, Florida', title: 'Luxury resort in Orlando' },
   },
   {
     id: 'panama',
